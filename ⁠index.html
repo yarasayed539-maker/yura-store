@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 tailwind.config={
   theme:{
@@ -65,16 +66,12 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 .category-pill span{position:relative;z-index:1}
 .deco-line{height:3px;background:linear-gradient(90deg,transparent,#E8A0BF,#C5D5C0,#E8A0BF,transparent);border-radius:2px}
 .price-tag{background:linear-gradient(135deg,#FFF8F0 0%,#FAF0E6 100%);border:1px solid rgba(232,160,191,0.4);box-shadow:0 4px 15px rgba(232,160,191,0.15);backdrop-filter:blur(10px)}
-.needle-float{animation:needle-bob 4s ease-in-out infinite}
-@keyframes needle-bob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-15px)}}
 .section-title{position:relative}
 .section-title::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:60px;height:60px;background:radial-gradient(circle,rgba(232,160,191,0.3) 0%,transparent 70%);border-radius:50%;filter:blur(20px);z-index:-1}
 .spin-slow{animation:spin-slow 20s linear infinite}
 @keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .shimmer-text{background:linear-gradient(90deg,#E8A0BF,#C5D5C0,#E8A0BF);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer-text 3s linear infinite}
 @keyframes shimmer-text{to{background-position:200% center}}
-.img-shadow{box-shadow:0 15px 40px rgba(0,0,0,0.12);transition:all 0.5s ease}
-.img-shadow:hover{box-shadow:0 25px 60px rgba(232,160,191,0.3)}
 .gradient-border{position:relative;background:white;border-radius:2rem}
 .gradient-border::before{content:'';position:absolute;inset:-2px;border-radius:calc(2rem + 2px);background:linear-gradient(135deg,#E8A0BF,#C5D5C0,#F4C2C2);z-index:-1;opacity:0;transition:opacity 0.4s ease}
 .gradient-border:hover::before{opacity:0.6}
@@ -82,23 +79,7 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 .logo-hero:hover{transform:scale(1.05) rotate(-2deg);filter:drop-shadow(0 15px 40px rgba(232,160,191,0.5))}
 .logo-nav{transition:all 0.4s ease;border-radius:1rem}
 .logo-nav:hover{transform:scale(1.1) rotate(-3deg);filter:drop-shadow(0 6px 15px rgba(232,160,191,0.4))}
-/* Screenshot Gallery Carousel */
-.screenshot-track{display:flex;gap:2rem;animation:scroll-track 30s linear infinite;width:max-content}
-.screenshot-track:hover{animation-play-state:paused}
-@keyframes scroll-track{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.screenshot-card{flex-shrink:0;width:300px;height:600px;border-radius:2rem;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.15);transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);border:3px solid rgba(255,255,255,0.6)}
-.screenshot-card:hover{transform:scale(1.08) translateY(-10px);box-shadow:0 25px 60px rgba(232,160,191,0.35);border-color:rgba(232,160,191,0.5)}
-.screenshot-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
-.screenshot-card:hover img{transform:scale(1.05)}
-.screenshot-wrapper{overflow:hidden;position:relative}
-.screenshot-wrapper::before,.screenshot-wrapper::after{content:'';position:absolute;top:0;width:150px;height:100%;z-index:10;pointer-events:none}
-.screenshot-wrapper::before{left:0;background:linear-gradient(90deg,#FFF8F0,transparent)}
-.screenshot-wrapper::after{right:0;background:linear-gradient(-90deg,#FFF8F0,transparent)}
-/* Mobile menu */
-.mobile-menu-enter{animation:slide-down 0.4s cubic-bezier(0.34,1.56,0.64,1)}
-@keyframes slide-down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
 </style>
-<base target="_blank">
 </head>
 <body class="font-cairo antialiased">
 
@@ -106,7 +87,7 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 py-4">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex items-center justify-between">
-<a href="#" class="flex items-center gap-3 group" data-aos="fade-down" data-aos-duration="800">
+<a href="#home" class="flex items-center gap-3 group" data-aos="fade-down" data-aos-duration="800">
 <img src="yura_logo.jpg" alt="Yura Store Logo" class="logo-nav w-14 h-14 object-cover rounded-2xl shadow-logo border-2 border-white/50">
 <div class="flex flex-col">
 <span class="logo-text text-3xl font-bold leading-none tracking-wide">Yura</span>
@@ -117,12 +98,12 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 <a href="#home" class="text-yura-text hover:text-yura-pink-dark transition-all duration-300 font-medium text-sm tracking-wide hover:scale-105">الرئيسية</a>
 <a href="#products" class="text-yura-text hover:text-yura-pink-dark transition-all duration-300 font-medium text-sm tracking-wide hover:scale-105">منتجاتنا</a>
 <a href="#about" class="text-yura-text hover:text-yura-pink-dark transition-all duration-300 font-medium text-sm tracking-wide hover:scale-105">من نحن</a>
-<a href="#screenshots" class="text-yura-text hover:text-yura-pink-dark transition-all duration-300 font-medium text-sm tracking-wide hover:scale-105">الاسكرينات</a>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أستفسر%20عن%20منتجاتكم" target="_blank" class="whatsapp-btn text-white px-6 py-2.5 rounded-full text-sm font-bold flex items-center gap-2">
+<a href="#/admin" class="text-yura-text hover:text-yura-pink-dark transition-all duration-300 font-medium text-sm tracking-wide hover:scale-105">الأدمن</a>
+<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أستفسر%20عن%20منتجاتكم" target="_blank" rel="noopener noreferrer" class="whatsapp-btn text-white px-6 py-2.5 rounded-full text-sm font-bold flex items-center gap-2">
 <i class="fab fa-whatsapp text-lg"></i>تواصل معنا
 </a>
 </div>
-<button id="mobile-menu-btn" class="md:hidden text-yura-dark p-2 hover:bg-yura-pink/10 rounded-lg transition-colors">
+<button id="mobile-menu-btn" class="md:hidden text-yura-dark p-2 hover:bg-yura-pink/10 rounded-lg transition-colors" aria-label="القائمة">
 <i class="fas fa-bars text-2xl"></i>
 </button>
 </div>
@@ -132,14 +113,16 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 <a href="#home" class="text-yura-text hover:text-yura-pink-dark transition-colors font-medium py-2 hover:scale-105">الرئيسية</a>
 <a href="#products" class="text-yura-text hover:text-yura-pink-dark transition-colors font-medium py-2 hover:scale-105">منتجاتنا</a>
 <a href="#about" class="text-yura-text hover:text-yura-pink-dark transition-colors font-medium py-2 hover:scale-105">من نحن</a>
-<a href="#screenshots" class="text-yura-text hover:text-yura-pink-dark transition-colors font-medium py-2 hover:scale-105">الاسكرينات</a>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أستفسر%20عن%20منتجاتكم" target="_blank" class="whatsapp-btn text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 mt-2">
+<a href="#/admin" class="text-yura-text hover:text-yura-pink-dark transition-colors font-medium py-2 hover:scale-105">الأدمن</a>
+<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أستفسر%20عن%20منتجاتكم" target="_blank" rel="noopener noreferrer" class="whatsapp-btn text-white px-6 py-3 rounded-full font-bold flex items-center gap-2 mt-2">
 <i class="fab fa-whatsapp"></i>تواصل معنا
 </a>
 </div>
 </div>
 </nav>
 
+<!-- Storefront View -->
+<main id="storefront-view">
 <!-- Hero Section -->
 <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
 <div class="blob bg-yura-pink w-[500px] h-[500px] top-10 -right-40" style="animation-delay:0s"></div>
@@ -151,7 +134,6 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 
 <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 <div data-aos="zoom-in" data-aos-duration="1000">
-<!-- Logo Hero -->
 <div class="mb-8 inline-block">
 <img src="yura_logo.jpg" alt="Yura Store Logo" class="logo-hero w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 object-cover rounded-[2.5rem] shadow-logo border-4 border-white/60">
 </div>
@@ -164,7 +146,7 @@ body{font-family:'Cairo',sans-serif;background:#FFF8F0;color:#4A4A4A;overflow-x:
 <div class="deco-line w-40 mx-auto my-8"></div>
 
 <p class="font-cairo text-lg sm:text-xl md:text-2xl text-yura-text/80 max-w-3xl mx-auto mb-6 leading-relaxed font-light" data-aos="fade-up" data-aos-delay="300">
-𝗛𝗮𝗻𝗱𝗺𝗮𝗱𝗲 𝘄𝗶𝘁𝗵 𝗟𝗼𝘃𝗲, 𝗦𝘁𝗶𝘁𝗰𝗵𝗲𝗱 𝘁𝗼 𝗣𝗲𝗿𝗳𝗲𝗰𝘁𝗶𝗼𝗻 – 𝗪𝗲𝗹𝗰𝗼𝗺𝗲 𝘁𝗼 𝗬𝗼𝘂𝗿 𝗖𝗿𝗼𝗰𝗵𝗲𝘁 𝗛𝗮𝘃𝗲𝗻
+Handmade with Love, Stitched to Perfection – Welcome to Your Crochet Haven
 </p>
 
 <p class="text-sm text-yura-text/50 mb-12 font-light tracking-[0.2em] uppercase" data-aos="fade-up" data-aos-delay="500">
@@ -176,16 +158,10 @@ HANDMADE WITH LOVE · CROCHET ART · EGYPTIAN CRAFT
 <span class="relative z-10 flex items-center gap-3">Shop Collection<i class="fas fa-arrow-left group-hover:-translate-x-2 transition-transform duration-300"></i></span>
 <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
 </a>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20عموله%20مخصصة" target="_blank" class="px-10 py-5 border-2 border-yura-pink-dark text-yura-pink-dark rounded-full font-bold text-lg hover:bg-yura-pink-dark hover:text-white transition-all duration-500 flex items-center gap-3 hover:shadow-soft-lg hover:scale-105">
+<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20عموله%20مخصصة" target="_blank" rel="noopener noreferrer" class="px-10 py-5 border-2 border-yura-pink-dark text-yura-pink-dark rounded-full font-bold text-lg hover:bg-yura-pink-dark hover:text-white transition-all duration-500 flex items-center gap-3 hover:shadow-soft-lg hover:scale-105">
 <i class="fab fa-whatsapp text-xl"></i>عموله · Customize Order
 </a>
 </div>
-</div>
-</div>
-
-<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-<div class="w-10 h-10 rounded-full border-2 border-yura-pink-dark/40 flex items-center justify-center">
-<i class="fas fa-chevron-down text-yura-pink-dark text-sm"></i>
 </div>
 </div>
 </section>
@@ -193,14 +169,14 @@ HANDMADE WITH LOVE · CROCHET ART · EGYPTIAN CRAFT
 <!-- Categories -->
 <section class="py-16 bg-white/40 backdrop-blur-sm">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex flex-wrap justify-center gap-4" data-aos="fade-up">
-<button class="category-pill active px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>الكل</span></button>
-<button class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Bags & Totes</span></button>
-<button class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Dolls & Amigurumi</span></button>
-<button class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Anime Collection</span></button>
-<button class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Keychains</span></button>
-<button class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Boys' Keychains</span></button>
-<button class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Gifts & Accessories</span></button>
+<div id="category-pills" class="flex flex-wrap justify-center gap-4" data-aos="fade-up">
+<button data-category="الكل" class="category-pill active px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>الكل</span></button>
+<button data-category="Bags & Totes" class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Bags & Totes</span></button>
+<button data-category="Dolls & Amigurumi" class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Dolls & Amigurumi</span></button>
+<button data-category="Anime Collection" class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Anime Collection</span></button>
+<button data-category="Keychains" class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Keychains</span></button>
+<button data-category="Boys' Keychains" class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Boys' Keychains</span></button>
+<button data-category="Gifts & Accessories" class="category-pill px-7 py-3 rounded-full bg-white border border-yura-pink/30 text-yura-text font-semibold text-sm shadow-soft cursor-pointer"><span>Gifts & Accessories</span></button>
 </div>
 </div>
 </section>
@@ -215,466 +191,524 @@ HANDMADE WITH LOVE · CROCHET ART · EGYPTIAN CRAFT
 <p class="mt-6 text-yura-text/70 max-w-xl mx-auto text-lg leading-relaxed">Every piece is crafted with love and precision, ready to make you stand out with elegance</p>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-
-<!-- Product 1: Bags & Totes -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="0">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=750&fit=crop&q=80" alt="شنطة كروشيه يد" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Handmade with Love</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">450 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-yura-pink-dark/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Bags & Totes</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">شنطة يد كروشيه</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">شنطة يد أنيقة مصنوعة يدوياً بخيوط قطنية عالية الجودة بتصميم عصري وألوان باستيل ناعمة</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20شنطة%20يد%20كروشيه" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
+<div id="products-status" class="text-center py-12 text-yura-text/70">
+<i class="fas fa-spinner fa-spin text-2xl text-yura-pink-dark mb-3"></i>
+<p>جاري تحميل المنتجات من قاعدة البيانات...</p>
 </div>
 
-<!-- Product 2: Bags & Totes -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="100">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&h=750&fit=crop&q=80" alt="توت باج كروشيه" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Spacious & Stylish</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">380 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-yura-pink-dark/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Bags & Totes</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">توت باج كروشيه</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">توت باج واسع ومريح للجامعة والخروجات اليومية بتصميم بسيط وأنيق</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20توت%20باج%20كروشيه" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 3: Dolls & Amigurumi -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="200">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&h=750&fit=crop&q=80" alt="دمية أميغورومي" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Cute & Cuddly</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">320 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-yura-sage/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Dolls & Amigurumi</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">دمية أميغورومي ناعمة</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">دمية كروشيه لطيفة بتفاصيل دقيقة، مثالية كهدية للأطفال أو لديكور الغرفة</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20دمية%20أميغورومي%20ناعمة" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 4: Dolls & Amigurumi -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="300">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600&h=750&fit=crop&q=80" alt="مجموعة دمى" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Adorable Set</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">550 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-yura-sage/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Dolls & Amigurumi</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">طقم دمى أميغورومي</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">طقم 3 دمى كروشيه صغيرة بتصاميم مختلفة، هدية مثالية للمواليد</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20طقم%20دمى%20أميغورومي" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 5: Anime Collection -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="0">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?w=600&h=750&fit=crop&q=80" alt="شخصية أنمي كروشيه" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Anime Lover</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">420 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-purple-500/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Anime Collection</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">شخصية أنمي كروشيه</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">شخصية أنمي محبوبة مصنوعة بالكروشيه بتفاصيل دقيقة وألوان زاهية</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20شخصية%20أنمي%20كروشيه" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 6: Anime Collection -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="100">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&h=750&fit=crop&q=80" alt="طقم أنمي كروشيه" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Limited Edition</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">680 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-purple-500/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Anime Collection</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">بوكس أنمي كروشيه فاخر</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">بوكس يتضمن شخصيتين أنمي + ميدالية مطابقة، تغليف أنيق وهدية مميزة</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20بوكس%20أنمي%20كروشيه%20فاخر" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 7: Keychains -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="200">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1606293926075-69a00febf780?w=600&h=750&fit=crop&q=80" alt="ميداليات كروشيه" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Charming Details</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">85 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-rose-400/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Keychains</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">ميدالية كروشيه زهرية</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">ميدالية أنيقة على شكل وردة كروشيه صغيرة، تزيني بيها شنطتك أو مفاتيحك</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20ميدالية%20كروشيه%20زهرية" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 8: Keychains -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="300">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1513519245088-0e12902e35a6?w=600&h=750&fit=crop&q=80" alt="طقم ميداليات" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Pretty Set</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">220 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-rose-400/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Keychains</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">طقم ميداليات كروشيه (3 قطع)</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">3 ميداليات مختلفة الأشكال: قلب، نجمة، ووردة — هدية لطيفة وبسعر مميز</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20طقم%20ميداليات%20كروشيه" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 9: Boys' Keychains -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="0">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&h=750&fit=crop&q=80" alt="ميدالية شبابية" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Cool & Edgy</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">95 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-slate-500/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Boys' Keychains</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">ميدالية شبابية كروشيه</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">ميدالية بتصميم شبابي عصري، ألوان داكنة وشكل مميز يناسب الجميع</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20ميدالية%20شبابية%20كروشيه" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 10: Boys' Keychains -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="100">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=750&fit=crop&q=80" alt="طقم ميداليات شبابية" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Masculine Style</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">250 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-slate-500/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Boys' Keychains</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">طقم ميداليات شبابية (4 قطع)</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">4 ميداليات بتصاميم مختلفة: كرة، سيارة، وجه، وشعار — مناسبة للهدايا</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20طقم%20ميداليات%20شبابية" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 11: Gifts & Accessories -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="200">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1597484662317-c9253e609f55?w=600&h=750&fit=crop&q=80" alt="بوكس هدايا" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Perfect Gift</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">750 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-amber-500/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Gifts & Accessories</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">بوكس هدايا كروشيه فاخر</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">بوكس يتضمن شنطة صغيرة + ميدالية + دمية + بطاقة تهنئة بتغليف أنيق</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20بوكس%20هدايا%20كروشيه%20فاخر" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-<!-- Product 12: Gifts & Accessories -->
-<div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="300">
-<div class="relative overflow-hidden aspect-[4/5]">
-<img src="https://images.unsplash.com/photo-1619250907682-6625547d6905?w=600&h=750&fit=crop&q=80" alt="إكسسوارات كروشيه" class="card-image w-full h-full object-cover">
-<div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end p-6">
-<span class="text-white/90 text-sm font-light tracking-wide">Elegant Touch</span>
-</div>
-<div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full"><span class="text-yura-dark font-bold">290 ج.م</span></div>
-<div class="absolute top-5 left-5 bg-amber-500/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">Gifts & Accessories</div>
-</div>
-<div class="card-content p-6">
-<h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">طقم إكسسوارات كروشيه</h3>
-<p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">طقم يتضمن اسوارة + طوق شعر + خاتم كروشيه بتصاميم عصرية وألوان ناعمة</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20طقم%20إكسسوارات%20كروشيه" target="_blank" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
-<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
-</a>
-</div>
-</div>
-
-</div>
+<div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 hidden"></div>
 </div>
 </section>
 
 <!-- About Section -->
-<section id="about" class="py-28 relative overflow-hidden">
-<div class="blob bg-yura-sage/30 w-[500px] h-[500px] -top-20 -left-60" style="animation-delay:2s"></div>
-<div class="blob bg-yura-pink/20 w-[400px] h-[400px] bottom-0 right-0" style="animation-delay:5s"></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-<div class="grid md:grid-cols-2 gap-16 items-center">
-<div class="relative" data-aos="fade-right">
-<div class="relative rounded-[3rem] overflow-hidden shadow-deep img-shadow aspect-[4/5] max-w-md mx-auto">
-<img src="yura_logo.jpg" alt="Yura Store Handmade" class="w-full h-full object-cover">
-<div class="absolute inset-0 bg-gradient-to-t from-yura-pink-dark/40 to-transparent"></div>
-</div>
-<div class="absolute -bottom-8 -right-8 w-40 h-40 bg-yura-pink/40 rounded-full blur-3xl"></div>
-<div class="absolute -top-8 -left-8 w-32 h-32 bg-yura-sage/50 rounded-full blur-2xl"></div>
-<div class="absolute top-1/2 -right-12 w-24 h-24 border-4 border-yura-pink/20 rounded-full spin-slow hidden lg:block"></div>
-</div>
-<div class="text-right" data-aos="fade-left">
-<span class="text-yura-pink-dark font-semibold text-sm tracking-[0.3em] uppercase mb-3 block">Our Story</span>
-<h2 class="font-playfair text-5xl sm:text-6xl font-bold text-yura-dark mb-8 leading-tight">من نحن؟</h2>
-<div class="deco-line w-24 mb-8"></div>
-<div class="space-y-5 text-yura-text/80 leading-relaxed text-lg">
-<p><span class="text-yura-pink-dark font-bold text-xl">Yura Store</span> مشروع صغير بيحمل في كل غرزة حكاية. بدأنا رحلتنا من شغف بسيط بفن الكروشيه، وقررنا نحوله لعلامة تجارية تجمع بين الأصالة والعصرية.</p>
-<p>كل قطعة في Yura Store بتمر بإيدينا من أول خيط لآخر غرزة. بنستخدم خيوط عالية الجودة وألوان هادية تدفي القلب زي ما بتدفي الجسم.</p>
-<p>تشكيلتنا متنوعة: شنط وتوtes، دمى أميغورومي، شخصيات أنمي، ميداليات للبنات والشباب، وبوكسات هدايا فاخرة — كلها handmade 100% بحب مصري أصيل.</p>
-</div>
-<div class="grid grid-cols-3 gap-6 mt-12">
-<div class="text-center p-5 bg-white/70 rounded-3xl shadow-soft backdrop-blur-sm hover:shadow-soft-lg hover:scale-105 transition-all duration-300">
-<div class="text-3xl font-bold text-yura-pink-dark mb-1">+500</div>
-<div class="text-xs text-yura-text/60 font-medium">طلب منفذ</div>
-</div>
-<div class="text-center p-5 bg-white/70 rounded-3xl shadow-soft backdrop-blur-sm hover:shadow-soft-lg hover:scale-105 transition-all duration-300">
-<div class="text-3xl font-bold text-yura-pink-dark mb-1">100%</div>
-<div class="text-xs text-yura-text/60 font-medium">هاند ميد</div>
-</div>
-<div class="text-center p-5 bg-white/70 rounded-3xl shadow-soft backdrop-blur-sm hover:shadow-soft-lg hover:scale-105 transition-all duration-300">
-<div class="text-3xl font-bold text-yura-pink-dark mb-1">+200</div>
-<div class="text-xs text-yura-text/60 font-medium">عميلة سعيدة</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Screenshots Gallery Section -->
-<section id="screenshots" class="py-28 bg-gradient-to-b from-white/40 to-yura-beige/40 relative overflow-hidden">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-16" data-aos="fade-up">
-<span class="text-yura-pink-dark font-semibold text-sm tracking-[0.3em] uppercase mb-3 block">Real Customers</span>
-<h2 class="font-playfair text-5xl sm:text-6xl md:text-7xl font-bold text-yura-dark mb-6 section-title">Customer Screenshots</h2>
-<div class="deco-line w-32 mx-auto"></div>
-<p class="mt-6 text-yura-text/70 max-w-lg mx-auto text-lg">اسكرينات حقيقية من عملائنا — ضيفي صورك هنا</p>
-</div>
-
-<div class="screenshot-wrapper py-4">
-<div class="screenshot-track">
-<!-- Screenshot 1 -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=800&fit=crop&q=80" alt="Screenshot 1">
-</div>
-<!-- Screenshot 2 -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=800&fit=crop&q=80" alt="Screenshot 2">
-</div>
-<!-- Screenshot 3 -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=800&fit=crop&q=80" alt="Screenshot 3">
-</div>
-<!-- Screenshot 4 -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=800&fit=crop&q=80" alt="Screenshot 4">
-</div>
-<!-- Screenshot 5 -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=800&fit=crop&q=80" alt="Screenshot 5">
-</div>
-<!-- Screenshot 6 -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=800&fit=crop&q=80" alt="Screenshot 6">
-</div>
-<!-- Duplicate for infinite scroll -->
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=800&fit=crop&q=80" alt="Screenshot 1">
-</div>
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=800&fit=crop&q=80" alt="Screenshot 2">
-</div>
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=800&fit=crop&q=80" alt="Screenshot 3">
-</div>
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=800&fit=crop&q=80" alt="Screenshot 4">
-</div>
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=800&fit=crop&q=80" alt="Screenshot 5">
-</div>
-<div class="screenshot-card">
-<img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=800&fit=crop&q=80" alt="Screenshot 6">
-</div>
-</div>
-</div>
-
-<div class="text-center mt-12" data-aos="fade-up">
-<p class="text-yura-text/60 text-sm mb-4">عايزة تضيفي اسكريناتك؟ غيّري روابط الصور في الكود</p>
-<div class="inline-flex items-center gap-2 text-yura-pink-dark font-semibold text-sm">
-<i class="fas fa-info-circle"></i>
-<span>Hover على الصور عشان توقف الحركة</span>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CTA Section -->
-<section class="py-28 relative overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-r from-yura-pink/20 via-yura-beige/40 to-yura-sage/20"></div>
-<div class="blob bg-yura-pink/30 w-[500px] h-[500px] top-0 right-0" style="animation-delay:0s"></div>
-<div class="blob bg-yura-sage/30 w-[400px] h-[400px] bottom-0 left-0" style="animation-delay:3s"></div>
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10" data-aos="zoom-in">
-<h2 class="font-playfair text-5xl sm:text-6xl md:text-7xl font-bold text-yura-dark mb-8">عايزة عموله؟</h2>
-<p class="text-xl text-yura-text/70 mb-12 max-w-2xl mx-auto leading-relaxed">عندك تصميم في بالك؟ أو عايزة لون معين؟ تواصلي معانا على واتساب وهننفذ لكِ اللي في خيالك بأيدينا.</p>
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أطلب%20عموله%20مخصصة" target="_blank" class="inline-flex items-center gap-4 px-12 py-6 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-full font-bold text-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-500">
-<i class="fab fa-whatsapp text-3xl"></i>تواصلي معانا على واتساب
+<section id="about" class="py-20 bg-white/60 backdrop-blur-sm border-t border-yura-pink/20">
+<div class="max-w-4xl mx-auto px-4 text-center">
+<h3 class="font-playfair text-4xl font-bold text-yura-dark mb-4">Yura Store</h3>
+<p class="text-yura-text/75 leading-relaxed mb-6">قطع كروشيه وأميغورومي مصنوعة يدوياً بعناية في مصر، مع إمكانية تنفيذ طلبات مخصصة وشحن لمختلف المحافظات.</p>
+<a href="#/admin" class="inline-flex items-center gap-2 text-sm text-yura-pink-dark hover:underline font-semibold">
+<i class="fas fa-lock"></i> الدخول إلى لوحة الأدمن (#/admin)
 </a>
 </div>
 </section>
+</main>
 
-<!-- Footer -->
-<footer class="bg-yura-dark text-white py-20 relative overflow-hidden">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yura-pink via-yura-pink-dark to-yura-sage"></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid md:grid-cols-3 gap-12">
-<div class="text-center md:text-right">
-<div class="flex items-center justify-center md:justify-start gap-3 mb-4">
-<img src="yura_logo.jpg" alt="Yura Store Logo" class="w-12 h-12 object-cover rounded-xl shadow-logo border-2 border-white/30">
-<div>
-<span class="font-playfair text-3xl font-bold text-yura-pink">Yura</span>
-<span class="block text-xs tracking-[0.3em] text-yura-pink/70">STORE</span>
-</div>
-</div>
-<p class="text-white/60 text-sm leading-relaxed">فنّ الكروشيه بأيدي مصرية. كل غرزة فيها حب وروح، وكل قطعة بتروي حكاية.</p>
-</div>
-<div class="text-center">
-<h4 class="font-bold text-lg mb-6 text-yura-pink">روابط سريعة</h4>
-<ul class="space-y-3">
-<li><a href="#home" class="text-white/60 hover:text-yura-pink transition-colors text-sm hover:scale-105 inline-block">الرئيسية</a></li>
-<li><a href="#products" class="text-white/60 hover:text-yura-pink transition-colors text-sm hover:scale-105 inline-block">منتجاتنا</a></li>
-<li><a href="#about" class="text-white/60 hover:text-yura-pink transition-colors text-sm hover:scale-105 inline-block">من نحن</a></li>
-<li><a href="#screenshots" class="text-white/60 hover:text-yura-pink transition-colors text-sm hover:scale-105 inline-block">الاسكرينات</a></li>
-</ul>
-</div>
-<div class="text-center md:text-left">
-<h4 class="font-bold text-lg mb-6 text-yura-pink">تواصل معنا</h4>
-<ul class="space-y-3">
-<li class="flex items-center justify-center md:justify-start gap-3 text-white/60 text-sm hover:text-white transition-colors cursor-pointer">
-<i class="fab fa-whatsapp text-green-400"></i><span>0101 814 0186</span>
-</li>
-<li class="flex items-center justify-center md:justify-start gap-3 text-white/60 text-sm hover:text-white transition-colors cursor-pointer">
-<i class="fab fa-instagram text-pink-400"></i><span>@yura.store</span>
-</li>
-<li class="flex items-center justify-center md:justify-start gap-3 text-white/60 text-sm hover:text-white transition-colors cursor-pointer">
-<i class="fab fa-facebook text-blue-400"></i><span>Yura Store</span>
-</li>
-</ul>
-</div>
-</div>
-<div class="border-t border-white/10 mt-12 pt-8 text-center">
-<p class="text-white/40 text-sm">© 2026 Yura Store. All rights reserved. Handmade with <i class="fas fa-heart text-yura-pink text-xs"></i> in Egypt</p>
-</div>
-</div>
-</footer>
+<!-- Embedded Admin View (#/admin) -->
+<section id="admin-view" class="hidden pt-28 pb-24 min-h-screen px-4">
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl shadow-soft border border-yura-pink/30">
+    <div>
+      <h1 class="text-2xl font-extrabold text-yura-dark">لوحة تحكم Yura Store</h1>
+      <p class="text-sm text-yura-text/70">إدارة المنتجات والصور عبر Supabase</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#home" class="px-4 py-2 rounded-full bg-yura-beige text-yura-dark text-sm font-semibold">العودة للمتجر</a>
+      <button id="logout-btn" class="hidden px-4 py-2 rounded-full bg-yura-pink-dark text-white text-sm font-bold cursor-pointer">تسجيل الخروج</button>
+    </div>
+  </div>
 
-<!-- Floating WhatsApp Button -->
-<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أستفسر%20عن%20منتجاتكم" target="_blank" class="fixed bottom-6 left-6 z-50 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg float-whatsapp hover:scale-110 transition-transform duration-300">
+  <div id="admin-alert" class="hidden mb-6 p-4 rounded-2xl text-sm font-semibold"></div>
+
+  <!-- Login Panel -->
+  <div id="admin-login-panel" class="max-w-md mx-auto bg-white p-8 rounded-3xl shadow-soft border border-yura-pink/30">
+    <h2 class="text-xl font-bold text-yura-dark mb-4">تسجيل دخول الأدمن</h2>
+    <form id="admin-login-form" class="space-y-4">
+      <div>
+        <label class="block text-sm font-semibold mb-1">البريد الإلكتروني</label>
+        <input id="admin-email" type="email" required class="w-full px-4 py-3 rounded-xl border border-yura-pink/40 bg-yura-cream/50">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">كلمة المرور</label>
+        <input id="admin-password" type="password" required class="w-full px-4 py-3 rounded-xl border border-yura-pink/40 bg-yura-cream/50">
+      </div>
+      <button type="submit" class="w-full py-3 rounded-xl bg-yura-pink-dark text-white font-bold cursor-pointer">دخول</button>
+    </form>
+  </div>
+
+  <!-- Dashboard Panel (Visible only after verified session) -->
+  <div id="admin-dashboard-panel" class="hidden space-y-8">
+    <form id="admin-product-form" class="bg-white p-6 md:p-8 rounded-3xl shadow-soft border border-yura-pink/30 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="admin-form-title" class="text-xl font-bold text-yura-dark">إضافة منتج جديد</h2>
+        <button type="button" id="admin-cancel-edit" class="hidden text-sm text-yura-pink-dark underline cursor-pointer">إلغاء التعديل</button>
+      </div>
+      <input type="hidden" id="admin-product-id">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">اسم المنتج</label>
+          <input id="admin-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-yura-pink/40 bg-yura-cream/40">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">السعر (ج.م)</label>
+          <input id="admin-price" type="number" step="0.01" required class="w-full px-4 py-3 rounded-xl border border-yura-pink/40 bg-yura-cream/40">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">القسم</label>
+          <select id="admin-category" class="w-full px-4 py-3 rounded-xl border border-yura-pink/40 bg-yura-cream/40">
+            <option>Bags & Totes</option>
+            <option>Dolls & Amigurumi</option>
+            <option>Anime Collection</option>
+            <option>Keychains</option>
+            <option>Boys' Keychains</option>
+            <option>Gifts & Accessories</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-1">الوصف</label>
+        <textarea id="admin-description" rows="3" class="w-full px-4 py-3 rounded-xl border border-yura-pink/40 bg-yura-cream/40"></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+          <input id="admin-is-available" type="checkbox" checked class="w-4 h-4 accent-pink-400">
+          متوفر للطلب
+        </label>
+        <div class="flex-1 min-w-[240px]">
+          <label class="block text-sm font-semibold mb-1">رفع صور (يمكن اختيار أكثر من صورة)</label>
+          <input id="admin-images-input" type="file" accept="image/*" multiple class="w-full text-sm">
+        </div>
+      </div>
+
+      <div id="admin-existing-images" class="flex flex-wrap gap-3"></div>
+
+      <button id="admin-save-btn" type="submit" class="px-8 py-3 rounded-xl bg-yura-pink-dark text-white font-bold cursor-pointer">حفظ المنتج</button>
+    </form>
+
+    <div id="admin-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</div>
+</section>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/201018140186?text=أهلاً%20Yura%20Store،%20عايزة%20أستفسر%20عن%20منتجاتكم" target="_blank" rel="noopener noreferrer" class="float-whatsapp fixed bottom-6 left-6 z-50 w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl" aria-label="WhatsApp">
 <i class="fab fa-whatsapp"></i>
 </a>
 
-<script>
-AOS.init({duration:800,easing:'ease-out-cubic',once:true,offset:100,delay:0});
+<!-- Gallery Lightbox Modal -->
+<div id="gallery-modal" class="fixed inset-0 z-50 hidden bg-yura-dark/80 backdrop-blur-sm items-center justify-center p-4">
+<div class="bg-yura-cream rounded-[2rem] max-w-2xl w-full p-6 relative shadow-deep border border-yura-pink/30">
+<button id="close-modal" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white text-yura-dark shadow-soft flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+<i class="fas fa-times"></i>
+</button>
+<h3 id="modal-title" class="text-2xl font-bold text-yura-dark mb-4"></h3>
+<div class="relative rounded-2xl overflow-hidden bg-yura-beige aspect-[4/3] mb-4">
+<img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+<button id="prev-img" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-yura-dark shadow flex items-center justify-center cursor-pointer" aria-label="الصورة السابقة"><i class="fas fa-chevron-right"></i></button>
+<button id="next-img" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-yura-dark shadow flex items-center justify-center cursor-pointer" aria-label="الصورة التالية"><i class="fas fa-chevron-left"></i></button>
+</div>
+<div id="modal-thumbs" class="flex gap-2 overflow-x-auto pb-2 mb-4"></div>
+<div class="flex items-center justify-between gap-4">
+<span id="modal-price" class="text-xl font-bold text-yura-dark"></span>
+<a id="modal-wa" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-btn text-white px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2">
+<i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
+</a>
+</div>
+</div>
+</div>
 
-const navbar=document.getElementById('navbar');
-window.addEventListener('scroll',()=>{
-  if(window.scrollY>50){
-    navbar.classList.add('nav-blur','shadow-soft');
-    navbar.classList.remove('py-4');
-    navbar.classList.add('py-2');
-  }else{
-    navbar.classList.remove('nav-blur','shadow-soft','py-2');
-    navbar.classList.add('py-4');
+<script>
+const SUPABASE_URL = 'https://eargllrpumuzafpfkywr.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NGI2YWQGUF1ZVIXSbEDGNQ_Sqyudd8b';
+const WHATSAPP_NUMBER = '201018140186';
+const BUCKET = 'products';
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let allProducts = [];
+let activeCategory = 'الكل';
+let currentSession = null;
+let editingImages = [];
+let cachedAdminProducts = [];
+
+function normalizeImages(product) {
+  if (Array.isArray(product.images) && product.images.length > 0) {
+    return product.images.filter(Boolean);
+  }
+  if (product.image_url) return [product.image_url];
+  return ['yura_logo.jpg'];
+}
+
+function formatPrice(price) {
+  if (price === null || price === undefined || price === '') return 'حسب الطلب';
+  return `${Number(price).toLocaleString('ar-EG')} ج.م`;
+}
+
+function buildWhatsAppUrl(product) {
+  const priceText = product.price ? `${product.price} ج.م` : 'حسب الطلب';
+  const msg = `أهلاً Yura Store، عايزة أطلب: ${product.name} (السعر: ${priceText})`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  const status = document.getElementById('products-status');
+
+  const filtered = activeCategory === 'الكل'
+    ? allProducts
+    : allProducts.filter(p => (p.category || '').trim() === activeCategory);
+
+  if (!filtered.length) {
+    grid.classList.add('hidden');
+    status.classList.remove('hidden');
+    status.innerHTML = `<p class="text-yura-text/70">لا توجد منتجات متاحة في هذا القسم حالياً.</p>`;
+    return;
+  }
+
+  status.classList.add('hidden');
+  grid.classList.remove('hidden');
+
+  grid.innerHTML = filtered.map((product, idx) => {
+    const imgs = normalizeImages(product);
+    const cover = imgs[0];
+    const isAvailable = product.is_available !== false;
+    const badge = isAvailable
+      ? `<span class="bg-yura-sage text-yura-dark text-xs px-3 py-1 rounded-full font-semibold">متوفر</span>`
+      : `<span class="bg-yura-warm text-yura-text text-xs px-3 py-1 rounded-full font-semibold">غير متوفر حالياً</span>`;
+
+    return `
+      <div class="product-card group bg-white rounded-[2.5rem] overflow-hidden shadow-card gradient-border" data-aos="fade-up" data-aos-delay="${(idx % 4) * 100}">
+        <div class="relative overflow-hidden aspect-[4/5] cursor-pointer" onclick="openGallery('${escapeHtml(product.id)}')">
+          <img src="${escapeHtml(cover)}" alt="${escapeHtml(product.name)}" class="card-image w-full h-full object-cover" loading="lazy">
+          <div class="overlay absolute inset-0 bg-gradient-to-t from-yura-dark/70 via-yura-dark/20 to-transparent flex items-end justify-between p-6">
+            <span class="text-white/95 text-sm font-medium"><i class="fas fa-images ml-1"></i> معرض الصور (${imgs.length})</span>
+            ${badge}
+          </div>
+          <div class="absolute top-5 right-5 price-tag px-4 py-2 rounded-full">
+            <span class="text-yura-dark font-bold">${formatPrice(product.price)}</span>
+          </div>
+          ${product.category ? `<div class="absolute top-5 left-5 bg-yura-pink-dark/90 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">${escapeHtml(product.category)}</div>` : ''}
+        </div>
+        <div class="card-content p-6">
+          <h3 class="font-bold text-yura-dark text-xl mb-2 group-hover:text-yura-pink-dark transition-colors duration-300">${escapeHtml(product.name)}</h3>
+          <p class="text-yura-text/60 text-sm mb-5 line-clamp-2 leading-relaxed">${escapeHtml(product.description || '')}</p>
+          <a href="${buildWhatsAppUrl(product)}" target="_blank" rel="noopener noreferrer" class="whatsapp-btn w-full py-3.5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fab fa-whatsapp text-lg"></i>اطلبي الآن
+          </a>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if (window.AOS) AOS.refresh();
+}
+
+let currentGalleryImages = [];
+let currentGalleryIndex = 0;
+
+window.openGallery = function(productId) {
+  const product = allProducts.find(p => String(p.id) === String(productId));
+  if (!product) return;
+
+  currentGalleryImages = normalizeImages(product);
+  currentGalleryIndex = 0;
+
+  document.getElementById('modal-title').textContent = product.name;
+  document.getElementById('modal-price').textContent = formatPrice(product.price);
+  document.getElementById('modal-wa').href = buildWhatsAppUrl(product);
+
+  const modal = document.getElementById('gallery-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  renderGalleryState();
+};
+
+function renderGalleryState() {
+  const imgEl = document.getElementById('modal-img');
+  const thumbsEl = document.getElementById('modal-thumbs');
+  imgEl.src = currentGalleryImages[currentGalleryIndex];
+
+  thumbsEl.innerHTML = currentGalleryImages.map((src, i) => `
+    <button onclick="setGalleryIndex(${i})" class="w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer ${i === currentGalleryIndex ? 'border-yura-pink-dark' : 'border-transparent opacity-70'}">
+      <img src="${escapeHtml(src)}" class="w-full h-full object-cover">
+    </button>
+  `).join('');
+}
+
+window.setGalleryIndex = function(i) {
+  currentGalleryIndex = i;
+  renderGalleryState();
+};
+
+document.getElementById('prev-img').addEventListener('click', () => {
+  currentGalleryIndex = (currentGalleryIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
+  renderGalleryState();
+});
+
+document.getElementById('next-img').addEventListener('click', () => {
+  currentGalleryIndex = (currentGalleryIndex + 1) % currentGalleryImages.length;
+  renderGalleryState();
+});
+
+document.getElementById('close-modal').addEventListener('click', () => {
+  const modal = document.getElementById('gallery-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+});
+
+async function fetchProducts() {
+  const status = document.getElementById('products-status');
+  try {
+    const { data, error } = await supabaseClient
+      .from('products')
+      .select('id, name, description, price, category, image_url, images, is_available, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    allProducts = data || [];
+    renderProducts();
+  } catch (err) {
+    console.error('Supabase fetch error:', err);
+    status.innerHTML = `
+      <div class="bg-white border border-yura-pink/40 rounded-2xl p-6 max-w-lg mx-auto">
+        <p class="font-bold text-yura-dark mb-2">تعذر تحميل المنتجات حالياً</p>
+        <p class="text-sm text-yura-text/70">${escapeHtml(err.message || 'تحقق من إعدادات Supabase وسياسات القراءة العامة.')}</p>
+      </div>
+    `;
+  }
+}
+
+/* Embedded Admin Logic */
+function showAdminAlert(msg, type = 'info') {
+  const box = document.getElementById('admin-alert');
+  box.textContent = msg;
+  box.className = `mb-6 p-4 rounded-2xl text-sm font-semibold ${type === 'error' ? 'bg-red-100 text-red-800' : 'bg-yura-sage/50 text-yura-dark'}`;
+  box.classList.remove('hidden');
+}
+
+function renderAdminExistingImages() {
+  const wrap = document.getElementById('admin-existing-images');
+  wrap.innerHTML = editingImages.map((url, idx) => `
+    <div class="relative w-24 h-24 rounded-xl overflow-hidden border border-yura-pink/40">
+      <img src="${escapeHtml(url)}" class="w-full h-full object-cover">
+      <button type="button" onclick="removeAdminImageAt(${idx})" class="absolute top-1 left-1 w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center cursor-pointer">×</button>
+    </div>
+  `).join('');
+}
+
+window.removeAdminImageAt = async function(idx) {
+  if (!currentSession) return showAdminAlert('يجب تسجيل الدخول أولاً.', 'error');
+  const url = editingImages[idx];
+  editingImages.splice(idx, 1);
+  renderAdminExistingImages();
+
+  const marker = `/object/public/${BUCKET}/`;
+  const pos = url.indexOf(marker);
+  if (pos !== -1) {
+    const filePath = decodeURIComponent(url.slice(pos + marker.length));
+    await supabaseClient.storage.from(BUCKET).remove([filePath]);
+  }
+};
+
+async function uploadAdminFiles(files) {
+  const uploadedUrls = [];
+  for (const file of files) {
+    const ext = file.name.split('.').pop() || 'jpg';
+    const path = `${currentSession.user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error } = await supabaseClient.storage.from(BUCKET).upload(path, file, { upsert: false });
+    if (error) throw error;
+    const { data } = supabaseClient.storage.from(BUCKET).getPublicUrl(path);
+    uploadedUrls.push(data.publicUrl);
+  }
+  return uploadedUrls;
+}
+
+async function loadAdminProducts() {
+  if (!currentSession) return;
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) return showAdminAlert(error.message, 'error');
+  cachedAdminProducts = data || [];
+  const container = document.getElementById('admin-products-grid');
+
+  container.innerHTML = cachedAdminProducts.map(p => {
+    const imgs = normalizeImages(p);
+    return `
+      <div class="bg-white rounded-3xl p-5 shadow-soft border border-yura-pink/30 flex flex-col justify-between">
+        <div>
+          <img src="${escapeHtml(imgs[0])}" class="w-full h-44 object-cover rounded-2xl mb-4">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h3 class="font-bold text-yura-dark">${escapeHtml(p.name)}</h3>
+            <span class="text-sm font-bold text-yura-pink-dark">${formatPrice(p.price)}</span>
+          </div>
+          <p class="text-xs text-yura-text/60 mb-2">${escapeHtml(p.category || '')} · ${p.is_available === false ? 'غير متوفر' : 'متوفر'}</p>
+          <p class="text-sm text-yura-text/75 line-clamp-2 mb-4">${escapeHtml(p.description || '')}</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="startAdminEdit('${escapeHtml(p.id)}')" class="flex-1 py-2 rounded-xl bg-yura-beige text-yura-dark font-bold text-sm cursor-pointer">تعديل</button>
+          <button onclick="deleteAdminProduct('${escapeHtml(p.id)}')" class="px-4 py-2 rounded-xl bg-red-500 text-white font-bold text-sm cursor-pointer">حذف</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.startAdminEdit = function(id) {
+  if (!currentSession) return;
+  const p = cachedAdminProducts.find(item => String(item.id) === String(id));
+  if (!p) return;
+
+  document.getElementById('admin-form-title').textContent = `تعديل المنتج: ${p.name}`;
+  document.getElementById('admin-cancel-edit').classList.remove('hidden');
+  document.getElementById('admin-product-id').value = p.id;
+  document.getElementById('admin-name').value = p.name || '';
+  document.getElementById('admin-price').value = p.price ?? '';
+  document.getElementById('admin-category').value = p.category || 'Bags & Totes';
+  document.getElementById('admin-description').value = p.description || '';
+  document.getElementById('admin-is-available').checked = p.is_available !== false;
+
+  editingImages = Array.isArray(p.images) && p.images.length ? [...p.images] : (p.image_url ? [p.image_url] : []);
+  renderAdminExistingImages();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function resetAdminForm() {
+  document.getElementById('admin-form-title').textContent = 'إضافة منتج جديد';
+  document.getElementById('admin-cancel-edit').classList.add('hidden');
+  document.getElementById('admin-product-form').reset();
+  document.getElementById('admin-product-id').value = '';
+  editingImages = [];
+  renderAdminExistingImages();
+}
+
+document.getElementById('admin-cancel-edit').addEventListener('click', resetAdminForm);
+
+window.deleteAdminProduct = async function(id) {
+  if (!currentSession) return showAdminAlert('يجب تسجيل الدخول أولاً.', 'error');
+  if (!confirm('هل أنتِ متأكدة من حذف هذا المنتج؟')) return;
+  const { error } = await supabaseClient.from('products').delete().eq('id', id);
+  if (error) return showAdminAlert(error.message, 'error');
+  showAdminAlert('تم حذف المنتج.');
+  loadAdminProducts();
+  fetchProducts();
+};
+
+document.getElementById('admin-product-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!currentSession) return showAdminAlert('يجب تسجيل الدخول أولاً.', 'error');
+
+  const btn = document.getElementById('admin-save-btn');
+  btn.disabled = true;
+
+  try {
+    const fileInput = document.getElementById('admin-images-input');
+    const uploaded = fileInput.files.length ? await uploadAdminFiles(fileInput.files) : [];
+    const finalImages = [...editingImages, ...uploaded];
+
+    const payload = {
+      name: document.getElementById('admin-name').value.trim(),
+      price: Number(document.getElementById('admin-price').value),
+      category: document.getElementById('admin-category').value,
+      description: document.getElementById('admin-description').value.trim(),
+      is_available: document.getElementById('admin-is-available').checked,
+      images: finalImages,
+      image_url: finalImages[0] || null
+    };
+
+    const id = document.getElementById('admin-product-id').value;
+    const res = id
+      ? await supabaseClient.from('products').update(payload).eq('id', id)
+      : await supabaseClient.from('products').insert(payload);
+
+    if (res.error) throw res.error;
+
+    showAdminAlert(id ? 'تم تحديث المنتج بنجاح.' : 'تم إضافة المنتج بنجاح.');
+    resetAdminForm();
+    loadAdminProducts();
+    fetchProducts();
+  } catch (err) {
+    showAdminAlert(err.message || 'حدث خطأ أثناء حفظ المنتج.', 'error');
+  } finally {
+    btn.disabled = false;
   }
 });
 
-const mobileMenuBtn=document.getElementById('mobile-menu-btn');
-const mobileMenu=document.getElementById('mobile-menu');
-mobileMenuBtn.addEventListener('click',()=>{
-  mobileMenu.classList.toggle('hidden');
+document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+  const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) showAdminAlert(error.message, 'error');
 });
-mobileMenu.querySelectorAll('a').forEach(link=>{
-  link.addEventListener('click',()=>{
-    mobileMenu.classList.add('hidden');
+
+document.getElementById('logout-btn').addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+});
+
+function applyAdminSession(session) {
+  currentSession = session;
+  const isAuthed = Boolean(session?.user);
+  document.getElementById('admin-login-panel').classList.toggle('hidden', isAuthed);
+  document.getElementById('admin-dashboard-panel').classList.toggle('hidden', !isAuthed);
+  document.getElementById('logout-btn').classList.toggle('hidden', !isAuthed);
+  if (isAuthed) loadAdminProducts();
+}
+
+function handleRoute() {
+  const isAdmin = window.location.hash === '#/admin' || window.location.hash === '#admin';
+  document.getElementById('storefront-view').classList.toggle('hidden', isAdmin);
+  document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
+  if (isAdmin) {
+    supabaseClient.auth.getSession().then(({ data }) => applyAdminSession(data.session));
+  }
+}
+
+document.querySelectorAll('#category-pills .category-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#category-pills .category-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.category;
+    renderProducts();
   });
 });
 
-const categoryPills=document.querySelectorAll('.category-pill');
-categoryPills.forEach(pill=>{
-  pill.addEventListener('click',()=>{
-    categoryPills.forEach(p=>p.classList.remove('active'));
-    pill.classList.add('active');
-  });
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
 });
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-  anchor.addEventListener('click',function(e){
-    e.preventDefault();
-    const target=document.querySelector(this.getAttribute('href'));
-    if(target){
-      target.scrollIntoView({behavior:'smooth',block:'start'});
-    }
-  });
+window.addEventListener('hashchange', handleRoute);
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 40) nav.classList.add('nav-blur');
+  else nav.classList.remove('nav-blur');
 });
 
-window.addEventListener('scroll',()=>{
-  const scrolled=window.pageYOffset;
-  document.querySelectorAll('.blob').forEach((blob,index)=>{
-    const speed=0.3+(index*0.1);
-    blob.style.transform=`translateY(${scrolled*speed}px)`;
-  });
-});
+AOS.init({ once: true, duration: 800 });
+supabaseClient.auth.onAuthStateChange((_event, session) => applyAdminSession(session));
+handleRoute();
+fetchProducts();
 </script>
 </body>
 </html>
